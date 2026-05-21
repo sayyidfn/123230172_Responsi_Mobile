@@ -38,75 +38,80 @@ class BookScreen extends GetView<BookController> {
               () => controller.isLoading.value
                   ? const Center(child: CircularProgressIndicator())
                   : controller.errorMessage.isNotEmpty
-                      ? Center(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              const Icon(Icons.wifi_off,
-                                  size: 48, color: Colors.grey),
-                              const SizedBox(height: 12),
-                              Text(
-                                controller.errorMessage.value,
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(color: Colors.grey),
-                              ),
-                              const SizedBox(height: 16),
-                              ElevatedButton(
-                                onPressed: controller.fetchData,
-                                child: const Text("Coba Lagi"),
-                              ),
-                            ],
+                  ? Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Icon(
+                            Icons.wifi_off,
+                            size: 48,
+                            color: Colors.grey,
                           ),
-                        )
-                      : controller.books.isEmpty
-                          ? const Center(child: Text("Tidak ada data buku."))
-                          : ListView.separated(
-                          itemCount: controller.books.length,
-                          separatorBuilder: (ctx, i) =>
-                              const Divider(height: 1),
-                          itemBuilder: (context, index) {
-                            final book = controller.books[index];
-                            return ListTile(
-                              contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 16, vertical: 8),
-                              leading: ClipRRect(
-                                borderRadius: BorderRadius.circular(4),
-                                child: Image.network(
-                                  book.cover,
-                                  width: 44,
-                                  height: 60,
-                                  fit: BoxFit.cover,
-                                  errorBuilder: (ctx, e, s) => Container(
-                                    width: 44,
-                                    height: 60,
-                                    color: Colors.grey[200],
-                                    child: const Icon(Icons.book,
-                                        color: Colors.grey),
-                                  ),
-                                ),
-                              ),
-                              title: Text(
-                                book.title,
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 14,
-                                ),
-                              ),
-                              subtitle: Text(
-                                "Release date: ${book.releaseDate}",
-                                style: const TextStyle(
-                                  fontSize: 12,
+                          const SizedBox(height: 12),
+                          Text(
+                            controller.errorMessage.value,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(color: Colors.grey),
+                          ),
+                          const SizedBox(height: 16),
+                          ElevatedButton(
+                            onPressed: controller.fetchData,
+                            child: const Text("Coba Lagi"),
+                          ),
+                        ],
+                      ),
+                    )
+                  : controller.books.isEmpty
+                  ? const Center(child: Text("Tidak ada data buku."))
+                  : ListView.separated(
+                      itemCount: controller.books.length,
+                      separatorBuilder: (ctx, i) => const Divider(height: 1),
+                      itemBuilder: (context, index) {
+                        final book = controller.books[index];
+                        return ListTile(
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 8,
+                          ),
+                          leading: ClipRRect(
+                            borderRadius: BorderRadius.circular(4),
+                            child: Image.network(
+                              book.cover,
+                              width: 44,
+                              height: 60,
+                              fit: BoxFit.cover,
+                              errorBuilder: (ctx, e, s) => Container(
+                                width: 44,
+                                height: 60,
+                                color: Colors.grey[200],
+                                child: const Icon(
+                                  Icons.book,
                                   color: Colors.grey,
                                 ),
                               ),
-                              onTap: () =>
-                                  Get.toNamed('/detail-book', arguments: book),
-                            );
-                          },
-                        ),
+                            ),
+                          ),
+                          title: Text(
+                            book.title,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                            ),
+                          ),
+                          subtitle: Text(
+                            "Release date: ${book.releaseDate}",
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: Colors.grey,
+                            ),
+                          ),
+                          onTap: () =>
+                              Get.toNamed('/detail-book', arguments: book),
+                        );
+                      },
+                    ),
             ),
           ),
-          // Bottom navigation to Spell
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(12),
@@ -124,10 +129,7 @@ class BookScreen extends GetView<BookController> {
                     ),
                   ),
                   onPressed: () => Get.toNamed('/spell'),
-                  child: const Text(
-                    "Spells",
-                    style: TextStyle(fontSize: 14),
-                  ),
+                  child: const Text("Spells", style: TextStyle(fontSize: 14)),
                 ),
               ),
             ),

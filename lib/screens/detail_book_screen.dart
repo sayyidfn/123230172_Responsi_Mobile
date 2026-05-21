@@ -25,7 +25,6 @@ class DetailBookScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Cover Image
             Image.network(
               book.cover,
               width: double.infinity,

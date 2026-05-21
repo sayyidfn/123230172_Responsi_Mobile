@@ -22,7 +22,6 @@ class AuthController extends GetxController {
     bool isLoggedIn = prefs.getBool('isLoggedIn') ?? false;
 
     if (isLoggedIn) {
-      // Tunggu frame pertama selesai agar GetX routing sudah siap
       SchedulerBinding.instance.addPostFrameCallback((_) {
         Get.offAllNamed('/main');
       });
@@ -48,7 +47,6 @@ class AuthController extends GetxController {
       );
       return;
     }
-    // Password adalah NIM lengkap
     if (password != "123230172") {
       Get.snackbar(
         "Gagal",

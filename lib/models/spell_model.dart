@@ -4,9 +4,9 @@ part 'spell_model.g.dart';
 @HiveType(typeId: 0)
 class SpellModel extends HiveObject {
   @HiveField(0)
-  final String name; // Dipetakan dari 'spell'
+  final String name;
   @HiveField(1)
-  final String description; // Dipetakan dari 'use'
+  final String description;
 
   SpellModel({required this.name, required this.description});
 

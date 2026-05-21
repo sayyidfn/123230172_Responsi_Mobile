@@ -8,7 +8,6 @@ import '../controllers/profile_controller.dart';
 class MainBinding extends Bindings {
   @override
   void dependencies() {
-    // Gunakan Get.put (bukan lazyPut) agar semua controller langsung aktif
     Get.put<AuthController>(AuthController(), permanent: true);
     Get.put<MainController>(MainController());
     Get.put<BookController>(BookController());

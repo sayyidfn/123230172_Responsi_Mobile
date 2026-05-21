@@ -42,13 +42,14 @@ class SpellScreen extends GetView<SpellController> {
                 itemBuilder: (context, index) {
                   final spell = controller.spells[index];
                   return Obx(() {
-                    // Baca dari RxList favoriteSpells (observable) — wajib ada
-                    // variabel .obs yang dibaca di dalam Obx agar GetX bisa track
-                    final isFav = controller.favoriteSpells
-                        .any((s) => s.name == spell.name);
+                    final isFav = controller.favoriteSpells.any(
+                      (s) => s.name == spell.name,
+                    );
                     return ListTile(
                       contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 4),
+                        horizontal: 16,
+                        vertical: 4,
+                      ),
                       leading: Container(
                         width: 40,
                         height: 40,
@@ -56,8 +57,11 @@ class SpellScreen extends GetView<SpellController> {
                           color: Colors.grey[100],
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: const Icon(Icons.auto_fix_high,
-                            color: Colors.grey, size: 20),
+                        child: const Icon(
+                          Icons.auto_fix_high,
+                          color: Colors.grey,
+                          size: 20,
+                        ),
                       ),
                       title: Text(
                         spell.name,
@@ -69,7 +73,9 @@ class SpellScreen extends GetView<SpellController> {
                       subtitle: Text(
                         spell.description,
                         style: const TextStyle(
-                            fontSize: 12, color: Colors.black54),
+                          fontSize: 12,
+                          color: Colors.black54,
+                        ),
                       ),
                       trailing: IconButton(
                         icon: Icon(
